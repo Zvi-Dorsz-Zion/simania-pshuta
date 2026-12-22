@@ -43,3 +43,6 @@ node --test "בדיקות/core.test.js"
 ```
 otzaria pack-plugin
 ```
+
+## רישיון
+[MIT](LICENSE)
