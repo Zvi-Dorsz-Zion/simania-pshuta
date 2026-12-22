@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סימניה פשוטה</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4.5L6 21V4a1 1 0 0 1 1-1z" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M15 6l5 5-5 5" /><path d="M20 11H9a5 5 0 0 0 0 10h3" /></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" /></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" /></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <h1>סימניה פשוטה</h1>
+      <button type="button" class="btn btn-icon" id="open-settings" aria-label="הגדרות" title="הגדרות">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg>
+      </button>
+    </header>
+    <main class="app-content">
+      <div class="column">
+        <div class="note" id="background-note" hidden>
+          כדי שהסימון יוצג בתוך הספר, אשרו לתוסף "הפעלה ברקע לפי אירוע" במסך התוספים של אוצריא.
+        </div>
+        <div id="list" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="side-panel" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="panel-head">
+      <h2 id="settings-title">הגדרות</h2>
+      <button type="button" class="btn btn-icon" id="close-settings" aria-label="סגירה" title="סגירה">
+        <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </div>
+    <div class="panel-body">
+      <label class="switch-row">
+        <span>סימון צבעוני בתוך הספר</span>
+        <input type="checkbox" role="switch" class="switch" id="mark-in-book">
+      </label>
+      <h3>סוגי סימניות</h3>
+      <div id="types"></div>
+      <div class="panel-actions">
+        <button type="button" class="btn" id="add-review">
+          <svg class="icon" aria-hidden="true"><use href="#i-add" /></svg>הוספת חזרה
+        </button>
+        <button type="button" class="btn btn-ghost" id="add-type">הוספת סוג אחר</button>
+      </div>
+    </div>
+  </aside>
+
+  <dialog class="dialog" id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-body"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="confirm-cancel">ביטול</button>
+      <button type="button" class="btn btn-danger" id="confirm-ok">מחיקה</button>
+    </div>
+  </dialog>
+
+  <script src="js/theme.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/page.js"></script>
+</body>
+</html>

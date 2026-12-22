@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "com.simania.pshuta",
+  "name": "סימניה פשוטה",
+  "version": "1.0.2",
+  "description": "סימנייה שזזה איתך: \"למדתי עד כאן\" ללימוד ולכמה חזרות במקביל, עם סימון צבעוני בתוך הספר ומעבר מהיר למקום.",
+  "author": "צבי דורש ציון",
+  "homepage": "https://github.com/Zvi-Dorsz-Zion/simania-pshuta",
+  "stability": "beta",
+  "entrypoint": "index.html",
+  "minAppVersion": "0.9.98.1",
+  "sdkVersion": "1.x",
+  "permissions": [
+    "app.startup_contributions",
+    "app.run_on_startup",
+    "reader.open",
+    "reader.context_menu",
+    "reader.toolbar",
+    "reader.highlight",
+    "events.subscribe:reader.current_book_changed",
+    "events.subscribe:reader.current_ref_changed"
+  ],
+  "network": {
+    "enabled": false,
+    "allowlist": []
+  },
+  "contributes": {
+    "toolTab": {
+      "title": "סימניה פשוטה",
+      "order": 300,
+      "defaultPinned": true,
+      "iconName": "bookmark_multiple_24_regular"
+    },
+    "background": {
+      "entrypoint": "background.html"
+    },
+    "startup": {
+      "contextMenuItems": [
+        {
+          "id": "simania-mark",
+          "type": "submenu",
+          "title": "למדתי עד כאן",
+          "icon": "bookmark_24_regular",
+          "contexts": [
+            "reader-book",
+            "reader-selection",
+            "reader-page-shape-selection",
+            "reader-pdf",
+            "reader-pdf-selection"
+          ],
+          "children": [
+            {
+              "id": "mark-learn",
+              "title": "לימוד",
+              "icon": "bookmark_24_regular",
+              "onClickEvent": "simania.mark",
+              "param": "learn"
+            },
+            {
+              "id": "mark-review-1",
+              "title": "חזרה א׳",
+              "icon": "bookmark_24_regular",
+              "onClickEvent": "simania.mark",
+              "param": "review-1"
+            },
+            {
+              "id": "mark-review-2",
+              "title": "חזרה ב׳",
+              "icon": "bookmark_24_regular",
+              "onClickEvent": "simania.mark",
+              "param": "review-2"
+            },
+            {
+              "id": "mark-separator",
+              "type": "separator"
+            },
+            {
+              "id": "mark-new-review",
+              "title": "חזרה נוספת",
+              "icon": "bookmark_add_24_regular",
+              "onClickEvent": "simania.newReview"
+            }
+          ]
+        },
+        {
+          "id": "simania-remove",
+          "title": "הסר את הסימנייה",
+          "icon": "bookmark_off_24_regular",
+          "contexts": [
+            "reader-highlight"
+          ],
+          "onClickEvent": "simania.remove"
+        }
+      ],
+      "toolbarItems": [
+        {
+          "id": "simania-go",
+          "type": "menu",
+          "title": "סימניה פשוטה",
+          "icon": "bookmark_multiple_24_regular",
+          "contexts": [
+            "reader-text",
+            "reader-pdf"
+          ],
+          "children": [
+            {
+              "id": "go-learn",
+              "title": "עבור אל: לימוד",
+              "icon": "bookmark_24_regular",
+              "onClickEvent": "simania.go",
+              "param": "learn"
+            },
+            {
+              "id": "go-review-1",
+              "title": "עבור אל: חזרה א׳",
+              "icon": "bookmark_24_regular",
+              "onClickEvent": "simania.go",
+              "param": "review-1"
+            },
+            {
+              "id": "go-review-2",
+              "title": "עבור אל: חזרה ב׳",
+              "icon": "bookmark_24_regular",
+              "onClickEvent": "simania.go",
+              "param": "review-2"
+            },
+            {
+              "id": "go-all",
+              "title": "כל הסימניות",
+              "icon": "list_24_regular",
+              "openPlugin": true
+            }
+          ]
+        }
+      ],
+      "activationEvents": [
+        "app.startup",
+        "reader.current_book_changed",
+        "reader.current_ref_changed"
+      ]
+    }
+  }
+}
